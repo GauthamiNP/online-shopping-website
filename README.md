@@ -1,4 +1,4 @@
-# Online Shopping Website: Front-End E-Commerce Demo
+# Online Shopping Website: Front-End E-Commerce
 
 A front-end e-commerce demo: an online store for laptops and mobile phones, set up for India, with prices in Indian rupees (₹). It's built with HTML, CSS, JavaScript, jQuery and Bootstrap. Shoppers can browse products, add them to a cart, change quantities, check out with billing and shipping details, and review their order.
 
