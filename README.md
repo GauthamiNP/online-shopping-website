@@ -1,18 +1,22 @@
 # Online Shopping Website: Front-End E-Commerce
 
-A front-end e-commerce demo: an online store for laptops and mobile phones, set up for India, with prices in Indian rupees (₹). It's built with HTML, CSS, JavaScript, jQuery and Bootstrap. Shoppers can browse products, add them to a cart, change quantities, check out with billing and shipping details, and review their order.
+A front-end e-commerce demo: an online store for laptops and mobile phones, set up for India, with prices in Indian rupees (₹). It's built with HTML, CSS, JavaScript, jQuery and Bootstrap. Shoppers can search and filter products, add them to a cart, change quantities, check out with billing and shipping details, and place a simulated order.
 
-> **Demo only:** there is no back end. The cart, totals and customer details are stored in the browser (`sessionStorage`). The PayPal form uses PayPal's sandbox URL and a placeholder account (`yourbusiness@email.com`), so no real payments are made.
+**Live demo:** https://gauthaminp.github.io/online-shopping-website/
+
+> **Demo only:** there is no back end. The cart and wishlist are stored in the browser (`localStorage`). Checkout is simulated: no payment is taken, no order is sent anywhere and nothing is shipped.
 
 ![Home page](screenshots/home.png)
 
 ## Features
 
 - **Product catalog**: laptops and phones with images, ratings, prices in ₹ and a quantity field on each item
-- **Shopping cart**: add items, update quantities, remove single items or empty the whole cart, with a running subtotal. Adding the same product again increases its quantity instead of creating a duplicate row
+- **Search, filters and sorting**: search by name, filter by category, brand and price range, and sort by price or name
+- **Wishlist and quick shop**: hover over a product to save it to a wishlist, open a quick view or add it to the cart
+- **Shopping cart**: add items, update quantities, remove single items or empty the whole cart, with a running subtotal. The cart is still there after the browser is closed. Adding the same product again increases its quantity instead of creating a duplicate row
 - **Indian number format**: amounts use Indian digit grouping, such as ₹ 1,35,000
 - **Checkout**: billing and shipping form with a list of Indian states, a 6-digit PIN code check, email validation and a "Same as Billing" option
-- **Order review**: summary of items, shipping, total and the customer's details, with a "Pay with PayPal" button
+- **Order review**: summary of items, shipping, total and the customer's details, with a "Place Order" button that shows a demo order number
 - **Shipping**: free on orders of ₹999 or more, otherwise a flat ₹99
 - **Info pages**: About Us, Our Services, Our Team and Contact
 - **Responsive layout**: Bootstrap 4 navbar and grid, with a mobile viewport
@@ -35,9 +39,9 @@ A front-end e-commerce demo: an online store for laptops and mobile phones, set 
 
 - HTML5 and CSS3
 - JavaScript with jQuery 2
-- Bootstrap 4.4 and Font Awesome 4.7 (loaded from CDNs)
-- Browser `sessionStorage` for cart and order state
-- PayPal Payments Standard form (sandbox)
+- Bootstrap 4.4 and Font Awesome 4.7 (copies included in `lib/`)
+- Browser `localStorage` for the cart and wishlist, and `sessionStorage` for checkout details
+- GitHub Pages for hosting
 
 ## Getting started
 
@@ -49,8 +53,6 @@ You don't need to install or build anything.
    cd online-shopping-website
    ```
 2. Open `index.html` in your browser.
-
-An internet connection is needed because jQuery, Bootstrap and Font Awesome load from CDNs.
 
 If you'd rather use a local server:
 
@@ -64,10 +66,10 @@ Or use the **Live Server** extension in VS Code.
 
 ## How to use it
 
-1. Go to **Products**, set a quantity and click **Add to cart**.
+1. Go to **Products**, search or filter to find an item, set a quantity and click **Add to cart**.
 2. On the **Cart** page, change quantities and click **Update Cart**, remove items with ✕, or click **Empty Cart**.
 3. Click **Go To Checkout**, fill in your billing details (tick **Same as Billing** to skip the shipping fields) and click **Submit**.
-4. Review your order on the summary page and click **Pay with PayPal**.
+4. Review your order on the summary page and click **Place Order** to see the demo confirmation.
 
 ## Project structure
 
@@ -77,36 +79,39 @@ online-shopping-website/
 ├── product.html       # Product catalog (laptops and phones)
 ├── cart.html          # Shopping cart
 ├── checkout.html      # Billing and shipping form
-├── order.html         # Order review and PayPal button
+├── order.html         # Order review and simulated order
 ├── aboutus.html       # About Us
 ├── services.html      # Our Services
 ├── team.html          # Our Team
 ├── contact.html       # Contact page
 ├── style.css          # Site styles
-├── jquery.store.js    # Cart, checkout, validation and PayPal logic
+├── products.js        # Sample product data
+├── catalogue.js       # Product list, search, filters, wishlist and quick shop
+├── jquery.store.js    # Cart, validation and simulated checkout
+├── lib/               # jQuery, Bootstrap and Font Awesome
+├── .nojekyll          # Tells GitHub Pages to serve the files as they are
 ├── images/            # Product photos and home page banners
 └── screenshots/       # Screenshots used in this README
 ```
 
 ## Configuration
 
-The store settings are at the top of `init()` in `jquery.store.js`:
+- **Products**: edit the list in `products.js`. The brand filter is built from it. To keep the price filter useful, adjust the ranges in `product.html` if your prices change a lot.
+- **Currency symbol**: `currency` at the top of `init()` in `jquery.store.js`, and `formatPrice()` in `catalogue.js`.
+- **Shipping charges**: `_calculateShipping()` in `jquery.store.js`.
 
-| Setting | Purpose | Default |
-|---|---|---|
-| `currency` / `currencyString` | Currency symbol and code shown on the site | ₹ / `INR` |
-| `paypalCurrency` | Currency code sent to PayPal | `INR` |
-| `paypalBusinessEmail` | PayPal account that receives payments | `yourbusiness@email.com` |
-| `paypalURL` | PayPal endpoint | Sandbox URL |
+## Deployment
 
-Shipping charges are set in `_calculateShipping()` in the same file.
+The site is plain static files, so GitHub Pages can serve it straight from the repository:
 
-To take real payments, set your own PayPal business email and change `paypalURL` to `https://www.paypal.com/cgi-bin/webscr`. For a live store in India, a local payment gateway such as Razorpay is the more common choice, since PayPal doesn't handle payments between Indian buyers and sellers.
+1. Open **Settings > Pages** in the repository.
+2. Under **Build and deployment**, choose **Deploy from a branch**, then the `main` branch and the `/ (root)` folder, and click **Save**.
+3. After a minute or two the site is live at the address above. Every push to `main` updates it.
 
 ## Limitations
 
-- The cart is kept in `sessionStorage`, so it clears when the browser tab is closed.
-- There is no database or server-side order processing; orders are not saved anywhere.
+- The cart and wishlist stay in one browser and aren't shared between devices. Checkout details are cleared when the order is placed or the tab is closed.
+- There is no database or server-side order processing; orders are not saved anywhere. The contact form is simulated too.
 - Prices are checked only in the browser, so this is a front-end demo and not a production store.
 - The address, phone number and team members on the Contact and Our Team pages are sample content.
 
