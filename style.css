@@ -832,10 +832,59 @@ body#checkout-page #site-info {
 	border-bottom: 1px solid #ddd;
 }
 
-#paypal-form {
+#place-order-form {
 	margin: 1.5em 0;
 }
 
     
 
 
+
+/*-------catalogue search and filters---------*/
+
+#catalogue-filters {
+	margin-top: 1.5em;
+}
+
+#catalogue-filters .filter-summary {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+}
+
+#catalogue-filters .filter-summary label {
+	margin: 0 1em 0 auto;
+}
+
+.overlay-right .btn:focus-visible {
+	outline: 2px solid green !important;
+}
+
+.product-top:focus-within .overlay-right {
+	opacity: 1;
+	margin-left: 5%;
+}
+
+.overlay-right .fa-heart {
+	color: #c00;
+}
+
+#no-results,
+.cart-notice {
+	margin: 1.5em 0;
+	text-align: center;
+}
+
+#quick-shop .modal-title {
+	font-size: 28px;
+}
+
+#quick-shop .modal-body > img {
+	max-width: 100%;
+	height: 300px;
+}
+
+#quick-shop .product-price {
+	width: auto;
+	margin-left: 0;
+}
